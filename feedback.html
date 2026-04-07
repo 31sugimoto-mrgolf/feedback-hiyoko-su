@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🐣 ひよコース フィードバックカード</title>
+<script>window._h2cReady=false;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+        onload="window._h2cReady=true" onerror="window._h2cReady=false"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;background:#EEF4E8;color:#2D3A24;min-height:100vh}
+
+/* ─ APP BAR ─ */
+.appbar{background:#4A6A32;height:52px;display:flex;align-items:center;padding:0 16px;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.appbar-title{color:#fff;font-size:15px;font-weight:700}
+
+/* ─ LAYOUT ─ */
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;max-width:1080px;margin:0 auto}
+@media(max-width:740px){.layout{grid-template-columns:1fr}}
+
+/* ─ FORM BOX ─ */
+.formbox{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.flabel{font-size:12px;font-weight:700;color:#4A6A32;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.name-input{width:100%;padding:11px 14px;border:1.5px solid #C8DDB5;border-radius:10px;font-size:18px;font-family:inherit;outline:none;transition:border-color .2s;margin-bottom:16px}
+.name-input:focus{border-color:#4A6A32}
+.num-input{width:100%;padding:11px 14px;border:1.5px solid #C8DDB5;border-radius:10px;font-size:18px;font-family:inherit;outline:none;transition:border-color .2s}
+.num-input:focus{border-color:#4A6A32}
+.name-row{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:16px}
+.sep{border:none;border-top:1px solid #EAF0E3;margin:14px 0}
+
+/* ─ SECTION FORM ─ */
+.sf{border:1.5px solid #C8DEB5;border-radius:12px;padding:12px;margin-bottom:12px;background:#FAFDF7}
+.sf-title{color:#4A6A32;font-size:13px;font-weight:700;margin-bottom:10px}
+.qrow{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.qbtn{font-size:11px;padding:4px 9px;background:#E2EDDA;color:#3A5A28;border:1px solid #B5CEAD;border-radius:12px;cursor:pointer;font-family:inherit;transition:background .15s}
+.qbtn:hover{background:#C5DDAF}
+
+/* ─ ITEM FORM ─ */
+.iblock{background:#fff;border:1px solid #DCE8D0;border-radius:9px;padding:10px;margin-bottom:7px}
+.irow{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.icheck{color:#4A6A32;font-size:15px;flex-shrink:0}
+.ititle{flex:1;padding:7px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:inherit;outline:none}
+.ititle:focus{border-color:#4A6A32}
+.drow{display:flex;align-items:center;gap:5px;margin-bottom:4px;padding-left:2px}
+.darr{color:#7A9E6A;font-size:13px;flex-shrink:0}
+.dinput{flex:1;padding:5px 8px;border:1px solid #e0e0e0;border-radius:5px;font-size:12px;font-family:inherit;outline:none}
+.dinput:focus{border-color:#4A6A32}
+.xbtn{background:none;border:none;color:#C08080;cursor:pointer;font-size:14px;padding:2px 4px;flex-shrink:0}
+.xbtn:hover{color:#A04040}
+.delbtn{background:none;border:1px solid #E0B0B0;color:#B04040;border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.delbtn:hover{background:#FDE8E8}
+.addbtn{font-size:11px;padding:3px 8px;background:none;color:#7A9E6A;border:1px dashed #9DC880;border-radius:5px;cursor:pointer;font-family:inherit;margin-left:22px;margin-top:2px}
+.addbtn:hover{background:#F0F8E8}
+.addrow{width:100%;padding:8px;background:none;border:1.5px dashed #90BE78;color:#4A6A32;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit;margin-top:4px;transition:background .15s}
+.addrow:hover{background:#EEF6E6}
+
+/* ─ PREVIEW ─ */
+.prevcol{display:flex;flex-direction:column;align-items:center}
+.prevlabel{font-size:12px;font-weight:700;color:#4A6A32;margin-bottom:10px;align-self:flex-start}
+
+/* ─ CARD ─ */
+#card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.13);width:100%;max-width:390px;font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif}
+.c-hd{background:linear-gradient(135deg,#4A6A32 0%,#5E8048 100%);padding:22px 22px 16px}
+.c-hd h1{color:#fff;font-size:20px;font-weight:800;line-height:1.25}
+.c-body{padding:13px 13px 6px}
+.c-sec{border:1.5px solid #C8DEB5;border-radius:12px;padding:11px 13px;margin-bottom:10px;background:#fff}
+.c-sec-t{color:#5E8048;font-size:14px;font-weight:700;margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid #E0EDD5}
+.c-item{margin-bottom:8px}
+.c-item:last-child{margin-bottom:0}
+.c-it{font-size:13px;font-weight:700;color:#2A3820;line-height:1.5;margin-bottom:2px}
+.c-id{font-size:12px;color:#555;line-height:1.7;padding-left:8px}
+.c-ft{text-align:right;padding:6px 14px 12px;font-size:11px;color:#aaa}
+
+/* ─ ACTIONS ─ */
+.acts{width:100%;max-width:390px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.save-btn{width:100%;padding:13px;background:#4A6A32;color:#fff;font-size:15px;font-weight:700;border:none;border-radius:12px;cursor:pointer;font-family:inherit;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.save-btn:hover{background:#3A5626}
+.save-btn:disabled{opacity:.6;cursor:not-allowed}
+.rst-btn{width:100%;padding:9px;background:none;border:1px solid #ccc;color:#999;font-size:12px;border-radius:9px;cursor:pointer;font-family:inherit}
+.rst-btn:hover{background:#f5f5f5}
+
+/* ─ SCREENSHOT OVERLAY ─ */
+#ss-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#F0F5EB;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ss-guide{background:#3A5626;color:#fff;text-align:center;padding:14px 16px;position:sticky;top:0;z-index:1}
+#ss-guide-main{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+#ss-guide-sub{display:block;font-size:11px;font-weight:400;opacity:.75}
+#ss-wrap{padding:16px 16px 110px;display:flex;justify-content:center}
+#ss-wrap img{max-width:390px;width:100%;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.18);display:block}
+.ss-actions{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:1}
+.ss-back{background:rgba(20,30,15,.75);color:#fff;border:none;border-radius:24px;padding:11px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-backdrop-filter:blur(6px)}
+.ss-dl{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:24px;padding:11px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:none;-webkit-backdrop-filter:blur(6px)}
+
+/* ─ TOAST ─ */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(20,25,15,.88);color:#fff;padding:9px 20px;border-radius:22px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99999;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="appbar"><span>🐣</span><span class="appbar-title">ひよコース フィードバックカード</span></div>
+
+<div class="layout">
+
+<!-- ─ FORM ─ -->
+<div class="formbox">
+
+  <div class="name-row">
+    <div>
+      <div class="flabel">👤 生徒のお名前（苗字）</div>
+      <input id="inp-name" class="name-input" type="text" placeholder="例：久末" oninput="render()">
+    </div>
+    <div>
+      <div class="flabel">回数</div>
+      <input id="inp-num" class="num-input" type="number" placeholder="4" min="1" max="9" oninput="render()">
+    </div>
+  </div>
+
+  <!-- 今回やったこと -->
+  <div class="sf">
+    <div class="sf-title">📌 今回やったこと</div>
+    <div class="qrow">
+      <span class="qbtn" onclick="qa('s1','アイアン２本持って連続素振り')">アイアン2本素振り</span>
+      <span class="qbtn" onclick="qa('s1','シャフトのしなりを理解する練習')">シャフトのしなり</span>
+      <span class="qbtn" onclick="qa('s1','グリップの確認')">グリップ</span>
+      <span class="qbtn" onclick="qa('s1','アドレスの確認')">アドレス</span>
+      <span class="qbtn" onclick="qa('s1','８番アイアン基礎打ち')">8番アイアン</span>
+      <span class="qbtn" onclick="qa('s1','重心移動の練習')">重心移動</span>
+      <span class="qbtn" onclick="qa('s1','フェイスコントロールの確認')">フェイス</span>
+      <span class="qbtn" onclick="qa('s1','パターの基礎')">パター</span>
+    </div>
+    <div id="s1-items"></div>
+    <button class="addrow" onclick="addItem('s1')">＋ 項目を追加</button>
+  </div>
+
+  <!-- 個人のポイント -->
+  <div class="sf">
+    <div class="sf-title">⭐ 個人のポイント</div>
+    <div id="s2-items"></div>
+    <button class="addrow" onclick="addItem('s2')">＋ 項目を追加</button>
+  </div>
+
+  <!-- 全体コメント -->
+  <div class="sf">
+    <div class="sf-title">💬 全体コメント</div>
+    <div class="qrow">
+      <span class="qbtn" onclick="qa('s3','アドレスからしっかり振り切れています！')">振り切れてます</span>
+      <span class="qbtn" onclick="qa('s3','重心移動も良くなってきています。積み上がりを感じます。')">重心移動◎</span>
+      <span class="qbtn" onclick="qa('s3','この調子で続けていきましょう！')">この調子で</span>
+      <span class="qbtn" onclick="qa('s3','すごくいいです！')">すごくいい</span>
+    </div>
+    <div id="s3-items"></div>
+    <button class="addrow" onclick="addItem('s3')">＋ 項目を追加</button>
+  </div>
+
+</div>
+
+<!-- ─ PREVIEW ─ -->
+<div class="prevcol">
+  <div class="prevlabel">📱 プレビュー</div>
+  <div id="card">
+    <div class="c-hd"><h1 id="c-title">お名前さん ヒヨコース？回目</h1></div>
+    <div class="c-body">
+      <div class="c-sec"><div class="c-sec-t">今回やったこと</div><div id="c-s1"><span style="font-size:12px;color:#ccc">項目を入力してください</span></div></div>
+      <div class="c-sec"><div class="c-sec-t" id="c-s2t">？さんのポイント</div><div id="c-s2"><span style="font-size:12px;color:#ccc">項目を入力してください</span></div></div>
+      <div class="c-sec"><div class="c-sec-t">全体コメント</div><div id="c-s3"><span style="font-size:12px;color:#ccc">項目を入力してください</span></div></div>
+    </div>
+    <div class="c-ft">MRゴルフセンター</div>
+  </div>
+
+  <div class="acts">
+    <button class="save-btn" id="save-btn" onclick="saveCard()">📷 写真・画像として保存</button>
+    <button class="rst-btn" onclick="resetAll()">🔄 リセット</button>
+  </div>
+</div>
+
+</div><!-- /layout -->
+
+<!-- ─ SCREENSHOT OVERLAY ─ -->
+<div id="ss-overlay">
+  <div class="ss-guide">
+    <span id="ss-guide-main">⏳ 画像を生成中...</span>
+    <span id="ss-guide-sub"></span>
+  </div>
+  <div id="ss-wrap"></div>
+  <div class="ss-actions">
+    <button class="ss-back" onclick="closeSSMode()">← 戻る</button>
+    <button class="ss-dl" id="ss-dl" onclick="dlFromOverlay()">💾 ダウンロード</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══ STATE ══ */
+const ST = {
+  s1:[{title:'',descs:['']}],
+  s2:[{title:'',descs:['']}],
+  s3:[{title:'',descs:['']}]
+};
+
+/* ══ INIT ══ */
+(function(){
+  renderForms();
+  render();
+})();
+
+/* ══ QUICK ADD ══ */
+function qa(sid,title){
+  const emp=ST[sid].find(i=>!i.title.trim()&&i.descs.every(d=>!d.trim()));
+  if(emp){emp.title=title}else{ST[sid].push({title,descs:['']})}
+  renderForms();render();
+}
+
+/* ══ ITEM MANAGEMENT ══ */
+function addItem(sid){ST[sid].push({title:'',descs:['']});renderForms();render()}
+function delItem(sid,i){if(ST[sid].length===1){ST[sid][0]={title:'',descs:['']}}else{ST[sid].splice(i,1)}renderForms();render()}
+function addDesc(sid,i){ST[sid][i].descs.push('');renderForms();render()}
+function delDesc(sid,i,d){if(ST[sid][i].descs.length>1){ST[sid][i].descs.splice(d,1)}else{ST[sid][i].descs[0]=''}renderForms();render()}
+
+/* ══ RENDER FORMS ══ */
+function renderForms(){
+  ['s1','s2','s3'].forEach(sid=>{
+    const c=document.getElementById(sid+'-items');
+    c.innerHTML='';
+    ST[sid].forEach((item,i)=>{
+      const div=document.createElement('div');
+      div.className='iblock';
+      const tr=document.createElement('div');tr.className='irow';
+      const ck=document.createElement('span');ck.className='icheck';ck.textContent='☑';
+      const ti=document.createElement('input');
+      ti.className='ititle';ti.type='text';ti.value=item.title;
+      ti.placeholder='項目名';
+      ti.oninput=()=>{ST[sid][i].title=ti.value;render()};
+      const db=document.createElement('button');db.className='delbtn';db.textContent='✕';
+      db.onclick=()=>delItem(sid,i);
+      tr.appendChild(ck);tr.appendChild(ti);tr.appendChild(db);
+      div.appendChild(tr);
+      item.descs.forEach((d,di)=>{
+        const dr=document.createElement('div');dr.className='drow';
+        const ar=document.createElement('span');ar.className='darr';ar.textContent='→';
+        const inp=document.createElement('input');
+        inp.className='dinput';inp.type='text';inp.value=d;inp.placeholder='説明・補足';
+        inp.oninput=()=>{ST[sid][i].descs[di]=inp.value;render()};
+        const xb=document.createElement('button');xb.className='xbtn';xb.textContent='✕';
+        xb.onclick=()=>delDesc(sid,i,di);
+        dr.appendChild(ar);dr.appendChild(inp);if(item.descs.length>1)dr.appendChild(xb);
+        div.appendChild(dr);
+      });
+      const ab=document.createElement('button');ab.className='addbtn';ab.textContent='＋ 説明を追加';
+      ab.onclick=()=>addDesc(sid,i);
+      div.appendChild(ab);
+      c.appendChild(div);
+    });
+  });
+}
+
+/* ══ RENDER CARD PREVIEW ══ */
+function render(){
+  const name=document.getElementById('inp-name').value.trim()||'お名前';
+  const num=document.getElementById('inp-num').value||'？';
+  document.getElementById('c-title').textContent=`${name}さん ヒヨコース${num}回目`;
+  document.getElementById('c-s2t').textContent=`${name}さんのポイント`;
+  ['s1','s2','s3'].forEach(sid=>{
+    const el=document.getElementById('c-'+sid);
+    const html=ST[sid].map(item=>{
+      if(!item.title&&item.descs.every(d=>!d))return'';
+      return`<div class="c-item">
+        ${item.title?`<div class="c-it">☑ ${e(item.title)}</div>`:''}
+        ${item.descs.filter(d=>d.trim()).map(d=>`<div class="c-id">→ ${e(d)}</div>`).join('')}
+      </div>`;
+    }).filter(Boolean).join('');
+    el.innerHTML=html||'<span style="font-size:12px;color:#ccc">項目を入力してください</span>';
+  });
+}
+
+/* ══ SAVE CARD ══ */
+async function saveCard(){
+  render();
+  const btn=document.getElementById('save-btn');
+  btn.disabled=true;btn.textContent='⏳ 生成中...';
+
+  const overlay=document.getElementById('ss-overlay');
+  const wrap=document.getElementById('ss-wrap');
+  const gMain=document.getElementById('ss-guide-main');
+  const gSub=document.getElementById('ss-guide-sub');
+  const dlBtn=document.getElementById('ss-dl');
+
+  gMain.textContent='⏳ 画像を生成中...';
+  gSub.textContent='';
+  dlBtn.style.display='none';
+  wrap.innerHTML='<div style="text-align:center;padding:60px 20px;color:#aaa;font-size:14px">⏳ 生成中...</div>';
+  overlay.style.display='block';
+  overlay.scrollTop=0;
+  btn.disabled=false;btn.textContent='📷 写真・画像として保存';
+
+  if(window._h2cReady){
+    try{
+      const cv=await html2canvas(document.getElementById('card'),{
+        scale:3,backgroundColor:'#fff',logging:false,useCORS:true
+      });
+      const url=cv.toDataURL('image/png');
+      window._lastImgUrl=url;
+
+      const img=document.createElement('img');
+      img.src=url;
+
+      wrap.innerHTML='';
+      wrap.appendChild(img);
+
+      gMain.textContent='長押し → 「写真に追加」で保存 📷';
+      gSub.textContent='iPhone: 画像を長押し ／ Mac: 右クリック → 画像を保存';
+      dlBtn.style.display='block';
+    }catch(err){
+      showClone(wrap);
+      gMain.textContent='スクリーンショットを撮ってください 📸';
+      gSub.textContent='iPhone: サイドボタン＋音量↑ ／ Mac: ⌘Shift4';
+      console.error(err);
+    }
+  }else{
+    showClone(wrap);
+    gMain.textContent='スクリーンショットを撮ってください 📸';
+    gSub.textContent='iPhone: サイドボタン＋音量↑ ／ Mac: ⌘Shift4';
+  }
+}
+
+function showClone(wrap){
+  const clone=document.getElementById('card').cloneNode(true);
+  clone.style.cssText='max-width:390px;width:100%;border-radius:16px;background:#fff;overflow:hidden';
+  wrap.innerHTML='';
+  wrap.appendChild(clone);
+}
+
+function closeSSMode(){
+  document.getElementById('ss-overlay').style.display='none';
+}
+
+function dlFromOverlay(){
+  if(!window._lastImgUrl)return;
+  const name=document.getElementById('inp-name').value.trim()||'生徒';
+  const num=document.getElementById('inp-num').value||'?';
+  const a=document.createElement('a');
+  a.download=`${name}_ひよコース${num}回目.png`;
+  a.href=window._lastImgUrl;
+  a.click();
+  toast('✅ ダウンロードしました');
+}
+
+/* ══ RESET ══ */
+function resetAll(){
+  if(!confirm('リセットしますか？'))return;
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-num').value='';
+  ST.s1=[{title:'',descs:['']}];
+  ST.s2=[{title:'',descs:['']}];
+  ST.s3=[{title:'',descs:['']}];
+  renderForms();render();toast('🔄 リセットしました');
+}
+
+/* ══ UTILS ══ */
+function e(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+</script>
+</body>
+</html>
